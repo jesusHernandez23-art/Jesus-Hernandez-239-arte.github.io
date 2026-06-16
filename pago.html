@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️‍♂️</text></svg>">
+    <title>Pasarela de Pago - Apex Perform</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #111;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(255, 204, 0, 0.3);
+            border: 2px solid #ffcc00;
+            font-family: Arial, sans-serif;
+        }
+        .checkout-container h2 {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title {
+            color: #ffcc00;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ccc;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ffcc00;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+        }
+        .row-inputs {
+            display: flex;
+            gap: 15px;
+        }
+        .row-inputs .form-group {
+            flex: 1;
+        }
+        /* Botón de enviar decorado en color llamativo */
+        .btn-submit {
+            width: 100%;
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+        }
+        .btn-submit:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ffcc00;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Apex Perform 💪</h1>
+        <nav>
+            <a href="index.html">Inicio</a> | 
+            <a href="Nosotros.html">Nuestra Historia</a> | 
+            <a href="Productos.html">Productos</a> | 
+            <a href="Recursos.html">Recursos</a> | 
+            <a href="Contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="checkout-container">
+            <h2>Formulario de Compra</h2>
+            
+            <form>
+                <div class="section-title">Datos de Envío</div>
+
+                <div class="form-group">
+                    <label>Domicilio (Calle y Número)</label>
+                    <input type="text" placeholder="Ej. Av. Miguel Hidalgo #123" required>
+                </div>
+
+                <div class="row-inputs">
+                    <div class="form-group">
+                        <label>Localidad / Municipio</label>
+                        <input type="text" placeholder="Ej. Cd Juárez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <input type="text" placeholder=" Solo envios  Mexico" required>
+                    </div>
+                </div>
+
+                <div class="section-title">Datos de Pago</div>
+                
+                <div class="form-group">
+                    <label>Nombre Completo en la Tarjeta</label>
+                    <input type="text" placeholder="Juan Pérez López" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Número de Tarjeta</label>
+                    <input type="text" placeholder="4152 0000 0000 0000" maxlength="19" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Banco Emisor</label>
+                    <select required>
+                        <option value="" disabled selected>Selecciona tu banco</option>
+                        <option value="bbva">BBVA</option>
+                        <option value="santander">Santander</option>
+                        <option value="banorte">Banorte</option>
+                        <option value="citibanamex">Citibanamex</option>
+                        <option value="hsbc">HSBC</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="row-inputs">
+                    <div class="form-group">
+                        <label>Vencimiento</label>
+                        <input type="text" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="***" maxlength="3" required>
+                    </div>
+                </div>
+
+                <button type="reset" class="btn-submit">Comprar Ahora 🚀</button>
+            </form>
+            
+            <a href="Productos.html" class="btn-back">⬅ Volver al Catalogo</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Apex Perform.</p>
+    </footer>
+
+</body>
+</html>
